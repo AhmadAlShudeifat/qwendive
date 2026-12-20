@@ -8,10 +8,11 @@ from PySide6.QtCore import (
     QPropertyAnimation,
     QEasingCurve
 )
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout,
-    QLabel, QPushButton, QFrame,
-    QSystemTrayIcon, QMenu
+    QLabel, QPushButton, QFrame, QLineEdit,
+    QSystemTrayIcon, QMenu, QGraphicsDropShadowEffect
 )
 
 
@@ -36,6 +37,9 @@ class ControlPanel(QWidget):
         
         self.setup_ui()
         self.apply_style()
+        
+        # Initialize cursor effect
+        self.cursor_effect = QGraphicsDropShadowEffect(self)
         
         # Custom cursor animation
         self.cursor_animation = QPropertyAnimation(self.cursor_effect, b"position")
