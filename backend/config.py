@@ -26,8 +26,8 @@ SAMPLE_RATE = 44100
 # Safety configuration
 REQUIRE_CONFIRMATION = True
 
-# Save configuration
-CONFIG_FILE = Path("backend/config.py")
+# Load configuration from JSON file if exists
+CONFIG_FILE = Path("backend/config.json")
 if CONFIG_FILE.exists():
     with open(CONFIG_FILE, 'r') as f:
         config = json.load(f)
