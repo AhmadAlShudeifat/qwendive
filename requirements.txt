@@ -1,0 +1,39 @@
+# Core dependencies
+PySide6>=6.4.0
+PyYAML>=6.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# AI inference
+llama-cpp-python>=0.2.0
+transformers>=4.35.0
+torch>=2.0.0
+
+# Transcription
+whisper>=1.14.0
+python-dotenv>=1.0.0
+
+# Screen capture
+mjpeg-streamer>=1.1.0
+x86v>=0.1.0
+x11vnc>=0.9.12
+
+# HID input injection
+pyautogui>=0.9.54
+pynput>=1.7.5
+
+# Utilities
+psutil>=5.9.5
+pyperclip>=1.8.2
+uuid>=1.30.0
+tqdm>=4.65.0
+httpx>=0.24.0
+websockets>=11.0
+
+# Platform-specific
+# Windows
+pynacl>=1.5.0
+
+# Linux
+# Fedora/Ubuntu/Debian: handled by package manager
+# Arch: handled by package manager

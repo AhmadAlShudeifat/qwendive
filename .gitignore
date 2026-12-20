@@ -1,0 +1,122 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+*.pyd
+
+# Environment / virtual environments
+venv/
+env/
+.venv/
+env/bin/
+env/lib/
+env/include/
+.venv/bin/
+.venv/lib/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Remote control specific
+remote_control/
+__pycache__/
+
+# qwen.md - Documentation file (gitignore everything setting based)
+# This file is intentionally tracked to document project decisions and workflows
+# All settings, configurations, and temporary files should be gitignored
+
+# Settings and configurations (user-specific)
+*.local
+config/
+.settings
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+*.swp
+
+# Virtual environment (if created manually)
+*env*
+*.venv
+
+# Backup files
+*.bak
+*.backup
+*.save
+
+# Compiled binaries (optional - can be generated)
+# binaries/
+# executables/
+
+# Model files (if not in ~/.llama-models)
+# models/
+# weights/
+
+# Coverage files
+.coverage
+htmlcov/
+
+# Coverage reports
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Testing
+test/
+tests/
+.coverage
+coverage.xml
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# Environment variables file
+.env
+
+# Database files (if any)
+*.db
+*.sqlite
+*.sqlite3
+
+# Lock files
+*.lock
+
+# Documentation (if not in git)
+docs/_build/
+*.rst
+*.doctrees
+
+# Virtualenv
+.env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Spyder
+.spyproject
+
+# User-specific configurations
+*settings.json
+*config.yaml
+*config.yml
+
+# qwen.md is intentionally tracked for documentation purposes
+# gitignore all settings and user-specific data above
