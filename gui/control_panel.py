@@ -6,7 +6,6 @@ from PySide6.QtCore import (
     QPoint, QRect, QSize, Qt,
     Signal, Slot,
     QPropertyAnimation,
-    QPointAnimation,
     QEasingCurve
 )
 from PySide6.QtWidgets import (

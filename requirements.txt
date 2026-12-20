@@ -29,6 +29,7 @@ uuid>=1.30.0
 tqdm>=4.65.0
 httpx>=0.24.0
 websockets>=11.0
+requests>=2.31.0
 
 # Platform-specific
 # Windows

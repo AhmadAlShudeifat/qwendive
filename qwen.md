@@ -1,10 +1,118 @@
-# qwendive - Remote Control Assistant
+# qwen.md - Qwendide Remote Control Assistant
 
-## Project Overview
+**Status**: Development branch - Search API and qwendide command added
+**Git Status**: Development branch created
+**Branch**: development
+**Linked to**: https://github.com/AhmadAlShudeifat/qwendive
 
-A remote control application that streams your desktop video and audio to an AI model (llama.cpp) for real-time computer control. Inspired by OpenAI's Skydive.
+## New Features Added
 
-## Architecture
+### Search API (api/search.py)
+- Flexible web search for any topic
+- `search_skydive()` - Search OpenAI Skydive with reference images/videos
+- `search_reference()` - Search reference materials for any topic
+- Search history tracking
+- Filter by images/videos
+- Context-aware search results
+
+### qwendide Command
+- Bash launcher script with full options
+- Options: `-h`, `-v`, `-s`, `-p`, `-k`, `--version`
+- Auto-detects dependencies
+- Checks llama.cpp server status
+- Verifies X11 permissions
+- Verbose output mode
+- Settings dialog option
+- Auto-kill after 5 minutes
+- Pauses after startup
+
+### Search Usage Examples
+
+```bash
+# Search OpenAI Skydive
+python3 api/__main__.py
+
+# Or use SearchAPI directly
+python3 -c "from api.search import search_api; search_api.search_skydive(max_results=10)"
+
+# Search any topic
+python3 -c "from api.search import search_api; search_api.search('machine learning', max_results=5)"
+
+# Search references
+python3 -c "from api.search import search_api; search_api.search_reference('remote control')"
+```
+
+## Configuration
+
+Add your Google Custom Search API key to `api/search.py`:
+```python
+# Add your key here
+"key": "YOUR_API_KEY_HERE"
+"cx": "custom:your_search_engine_id"
+```
+
+## Testing Search API
+
+```bash
+# Install dependencies
+pip install requests httpx
+
+# Test search
+python3 api/__main__.py
+
+# Search OpenAI Skydive
+python3 -c "
+from api.search import search_api
+results = search_api.search_skydive(max_results=10)
+print(f'Found {results.get(\"total_results\", 0)} results')
+"
+```
+
+## Git Status
+
+### Branches
+- `main` - Stable release (pushed to GitHub)
+- `development` - Active development with new features
+
+### New Files
+- `api/__init__.py`
+- `api/search.py` - Search API implementation
+- `api/__main__.py` - Search API CLI
+- `qwendide` - Bash launcher script (executable)
+
+### Modified Files
+- `requirements.txt` - Added requests>=2.31.0
+
+## How to Use
+
+### 1. Launch Qwendide
+```bash
+qwendide
+qwendide -v        # Verbose mode
+qwendide -s        # Open settings
+qwendide -p        # Pause after startup
+qwendide -k        # Auto-kill after 5 minutes
+qwendide --version # Version info
+```
+
+### 2. Add to ~/.bashrc
+```bash
+echo 'export QWENDIDE="./qwendide"' >> ~/.bashrc
+echo 'alias qwenrc="qwendide"' >> ~/.bashrc
+source ~/.bashrc
+# Now run: qwenrc or qwendide
+```
+
+### 3. Search Web for Research
+```bash
+# OpenAI Skydive research
+python3 api/__main__.py
+
+# Or custom search
+python3 -c "from api.search import search_api; search_api.search('your query', max_results=10)"
+```
+
+## Architecture Summary
 
 ### Components
 1. **GUI Layer** (PyQt6) - Custom control panel with draggable icon and text bar
@@ -13,6 +121,8 @@ A remote control application that streams your desktop video and audio to an AI 
 4. **Transcriber** - Whisper-based speech-to-text with context awareness
 5. **Action Executor** - HID input injection with human override protection
 6. **Utils** - Helper classes for human override, cursor management, and confirmation
+7. **API** - Search API for web research and Skydive reference gathering
+8. **Launcher** - qwendide bash script for easy command-line access
 
 ## Files Created
 
@@ -21,6 +131,7 @@ A remote control application that streams your desktop video and audio to an AI 
 - `.gitignore` - Git ignore configuration
 - `README.md` - Installation and usage guide
 - `requirements.txt` - Python dependencies
+- `qwendide` - Bash launcher script (executable)
 
 ### GUI Module
 - `gui/main.py` - Main application entry point
@@ -30,7 +141,7 @@ A remote control application that streams your desktop video and audio to an AI 
 
 ### Backend Module
 - `backend/__init__.py` - Backend implementation with llama.cpp integration
-- `backend/config.py` - Configuration management
+- `backend/config.py` - Configuration management (loads from JSON)
 - `backend/__main__.py` - Backend CLI entry point
 
 ### Streaming Module
@@ -45,145 +156,44 @@ A remote control application that streams your desktop video and audio to an AI 
 - `utils/cursor_manager.py` - Custom cursor with purple glow
 - `utils/confirmation.py` - Action confirmation for high-risk actions
 
-## Features
+### API Module
+- `api/__init__.py` - API module
+- `api/search.py` - Search API for web research
+- `api/__main__.py` - Search API CLI
 
-### Control Panel (gui/control_panel.py)
-- Draggable icon and text bar, always grouped together
-- Icon on left, text on right
-- Purple glow effect on edges (QGraphicsDropShadowEffect)
-- Default position: top of screen (100px, 10px)
-- Custom cursor with purple glow
-- Toggle between chat mode and terminal mode
-- Human override: touching mouse/keyboard pauses AI
+## Git Setup
 
-### AI Integration (backend/__init__.py)
-- Uses existing llama.cpp server (not downloading models)
-- Models in ~/.llama-models
-- Continuous video/audio streaming (not screenshots)
-- Processes frames at 30 FPS
-- Context-aware transcription
-- Real-time action execution
+- Repository linked to: https://github.com/AhmadAlShudeifat/qwendive
+- Git remote: `git@github.com:AhmadAlShudeifat/qwendive.git`
+- Current branch: development
+- Git initialized: Yes
+- Git configured: Yes
+- Pushed to GitHub (main branch): Yes
+- Development branch: Created for active development
 
-### Video/Audio Streaming (streaming/video_stream.py)
-- X11: mjpeg-streamer
-- Wayland: x86v
-- Windows: x11vnc
-- Audio: PyAudio (44100 Hz)
-- Continuous stream processing
+## Quick Start
 
-### Human Override (utils/human_override.py)
-- Instant pause on any mouse/keyboard input
-- Double-click Escape: Terminates session
-- Single Escape: Pauses AI
-- Real-time monitoring thread
-
-### Cursor Manager (utils/cursor_manager.py)
-- Purple glow effect on edges
-- Custom cursor when AI is active
-- Smooth cursor animation
-- Position tracking
-
-### Action Confirmation (utils/confirmation.py)
-- Require confirmation for dangerous actions
-- Configurable delay before confirmation
-- Confirmation UI
-- Track confirmed/rejected actions
-
-## Installation (README.md)
-
-### Prerequisites
-- Python 3.10+
-- PyQt6
-- llama.cpp server running
-- X11 or Wayland display server
-
-### Linux Installation
-#### X11
+1. **Clone repository**
 ```bash
-sudo apt install python3-pyqt6 mjpeg-streamer x11vnc
+git clone git@github.com:AhmadAlShudeifat/qwendive.git
+cd qwendive
 ```
 
-#### Wayland
-```bash
-sudo apt install python3-pyqt6 x86v
-```
-
-### Windows Installation
+2. **Install dependencies**
 ```bash
 pip install -r requirements.txt
-choco install x11vnc -y
 ```
 
-## Usage
-
-### Start AI server (once)
+3. **Start llama.cpp server**
 ```bash
 ./bin/llama-server -m your-model.gguf
 ```
 
-### Start remote control
+4. **Launch Qwendide**
 ```bash
-python3 gui/main.py
-# or
-qwenrc  # Add to ~/.bashrc
+qwendide
+# or add to ~/.bashrc: alias qwenrc="qwendide"
 ```
-
-### Settings
-- Click settings icon in control panel
-- Configure cursor speed, panel position, frame rate, sample rate
-- Enable/disable confirmation for high-risk actions
-
-## Development Workflow
-
-### Adding New Features
-1. Update `qwen.md` with implementation details
-2. Create new file in appropriate module
-3. Test functionality
-4. Update `qwen.md` with findings
-
-### Documentation (qwen.md)
-- Track all implementation details
-- Document code snippets
-- Record workflows and debugging sessions
-- Log merge conflict resolutions
-- Note all findings (even small ones)
-
-## Configuration (backend/config.py)
-
-```python
-MODEL_PATH = "~/.llama-models/ggml-model.gguf"
-API_ENDPOINT = "http://localhost:8080"
-CONTEXT_WINDOW = 1000000  # 1 million tokens
-CORSOR_SPEED = "Fast"
-PANEL_X = 100
-PANEL_Y = 50
-FRAME_RATE = 30
-SAMPLE_RATE = 44100
-REQUIRE_CONFIRMATION = True
-STREAM_TYPE = "x86v"  # x86v for Wayland, mjpeg for X11
-```
-
-## Troubleshooting
-
-### Wayland not working
-- Ensure compositor supports x86v
-- Try: `x86v -i your-compositor`
-
-### X11 permission errors
-- Run as: `xhost +local:root`
-
-### llama.cpp connection fails
-- Check server running: `./bin/llama-server -m your-model.gguf`
-- Verify port (default: 8080)
-- Check models in `~/.llama-models`
-
-### Human override not working
-- Check pyautogui and pynput are installed
-- Ensure mouse/keyboard access is granted
-
-### Cursor not visible
-- Check pyautogui is installed
-- Verify cursor effect settings
 
 ## Future Improvements
 - Better audio compression for lower latency
@@ -196,3 +206,5 @@ STREAM_TYPE = "x86v"  # x86v for Wayland, mjpeg for X11
 - Voice command recognition
 - Natural language action suggestions
 - AI learning from user corrections
+- Search API improvements with image/video results
+- Context-aware search for Skydive reference materials
